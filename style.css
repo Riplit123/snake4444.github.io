@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: manipulation;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 100%;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 2em;
+}
+
+.score-container {
+    text-align: center;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    color: #555;
+    font-weight: bold;
+}
+
+#score {
+    color: #667eea;
+    font-size: 1.2em;
+}
+
+#gameCanvas {
+    display: block;
+    margin: 0 auto;
+    background: #f0f0f0;
+    border-radius: 10px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    touch-action: none;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.middle-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.control-btn {
+    width: 70px;
+    height: 70px;
+    font-size: 2em;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+}
+
+.control-btn:active {
+    background: #764ba2;
+    transform: scale(0.95);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.restart-btn {
+    width: 150px;
+    height: 50px;
+    font-size: 1.2em;
+    background: #48bb78;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+    margin-top: 10px;
+    touch-action: manipulation;
+}
+
+.restart-btn:active {
+    background: #38a169;
+    transform: scale(0.95);
+}
+
+/* Адаптация для маленьких экранов */
+@media (max-width: 400px) {
+    .control-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 1.8em;
+    }
+    
+    .restart-btn {
+        width: 130px;
+        height: 45px;
+        font-size: 1.1em;
+    }
+}
+
+/* Защита от выделения при двойном тапе */
+.control-btn, .restart-btn {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
